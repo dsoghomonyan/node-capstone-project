@@ -1,2 +1,15 @@
+# Node modules
+node_modules/
+
+# Environment variables
 .env
-node_modules
+
+# SQLite database
+exercise-tracker/data/database.sqlite
+
+# Logs
+*.log
+
+# IDE/editor settings
+.idea/
+.vscode/
