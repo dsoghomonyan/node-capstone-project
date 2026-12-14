@@ -5,7 +5,7 @@ node_modules/
 .env
 
 # SQLite database
-exercise-tracker/data/database.sqlite
+exercise-tracker/data/
 
 # Logs
 *.log

@@ -16,9 +16,14 @@ app.get('/', (req, res) => {
 app.use('/api/users', usersRoutes);
 app.use('/api/users', exercisesRoutes);
 
+app.use((req, res) => {
+    res.status(404).json({ error: 'Not found' });
+});
+
 app.use((err, req, res, next) => {
     const status = err.status || 500;
-    res.status(status).json({ error: err.message });
+    if (status >= 500) console.error(err);
+    res.status(status).json({ error: status >= 500 ? 'Internal server error' : err.message });
 });
 
 module.exports = app;
